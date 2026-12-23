@@ -61,12 +61,22 @@ Foto baru cukup ditaruh di `public/img/<kategori>/` lalu dirujuk sebagai
 
 ## Alternatif: Firebase Hosting
 
-Kalau nanti ingin mencoba Firebase:
+Konfigurasi sudah disiapkan di `firebase.json` dan `.firebaserc`
+(project: `nuruzzaman-web`), jadi tidak perlu `firebase init` atau `firebase use`.
 
 ```bash
-npm i -g firebase-tools
-firebase login
-firebase init hosting   # pilih project, public dir: dist, SPA rewrite: Yes
-npm run build
-firebase deploy
+npm install -g firebase-tools
+firebase login          # sekali saja
+npm run deploy          # build lalu deploy ke hosting
 ```
+
+Atau manual:
+
+```bash
+npm run build
+firebase deploy --only hosting
+```
+
+Hasilnya online di https://nuruzzaman-web.web.app
+(dan https://nuruzzaman-web.firebaseapp.com).
+
